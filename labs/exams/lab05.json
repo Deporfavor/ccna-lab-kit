@@ -1,0 +1,269 @@
+{
+ "exam": "ccna-lab05",
+ "version": "2026-12",
+ "title": "CCNA Mock exam 1 · Section A (covers Labs 1-4)",
+ "minutes": 45,
+ "marks_each": 1,
+ "questions": [
+  {
+   "n": 1,
+   "topic": "CLI and configuration files",
+   "scenario": "You console into a new switch at the Kumasi branch and run: enable, configure terminal, hostname KSI-SW1, end. A colleague then pulls the power cable before you type anything else.",
+   "question": "What hostname will the switch show after it boots again?",
+   "options": [
+    "KSI-SW1, but only after you type enable",
+    "KSI-SW1, because the end command saves the change",
+    "Switch, because the change was only in the running-config and was never copied to the startup-config",
+    "The switch asks whether to restore KSI-SW1 during boot"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 2,
+   "topic": "Interface status",
+   "scenario": "R1's Gi0/1 connects to port Gi0/5 on SW1. On R1, show ip interface brief shows Gi0/1 as 'down  down'. R1's running-config has no shutdown command under Gi0/1.",
+   "question": "Where should you look first?",
+   "options": [
+    "Type no shutdown on R1 Gi0/1",
+    "At R1's routing table",
+    "At the cable and at SW1 Gi0/5 (for example, that port is shut down)",
+    "At R1's IP address, because a missing address keeps an interface down"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 3,
+   "topic": "Subnetting",
+   "scenario": "The regional office in Tamale is given the block 10.40.8.0/22 for its staff LAN.",
+   "question": "What is the last usable host address in this block?",
+   "options": [
+    "10.40.8.254",
+    "10.40.11.254",
+    "10.40.11.255",
+    "10.40.12.254"
+   ],
+   "fixed_order": true
+  },
+  {
+   "n": 4,
+   "topic": "Subnet boundaries",
+   "scenario": "PC-A is 172.16.5.130/25 and PC-B is 172.16.5.120/25. Both are plugged into the same switch, in the same VLAN. There is no router.",
+   "question": "What happens when PC-A pings PC-B?",
+   "options": [
+    "It fails, because they are in different subnets (.128/25 and .0/25) and each sends the traffic to a gateway that does not exist",
+    "It works, because a switch forwards frames whatever the IP addresses are",
+    "It fails, because a /25 mask is not allowed on a LAN",
+    "It works, because both are in 172.16.0.0"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 5,
+   "topic": "VLSM",
+   "scenario": "From 192.168.40.0/24 you need: a LAN for 60 hosts, a LAN for 28 hosts and a router-to-router link (2 hosts). You allocate the largest first, with no gaps.",
+   "question": "Which plan is correct?",
+   "options": [
+    "192.168.40.0/26, then 192.168.40.64/27, then 192.168.40.96/30",
+    "192.168.40.0/26, then 192.168.40.32/27, then 192.168.40.64/30",
+    "192.168.40.0/27, then 192.168.40.32/27, then 192.168.40.64/30",
+    "192.168.40.0/25, then 192.168.40.64/27, then 192.168.40.96/30"
+   ],
+   "fixed_order": true
+  },
+  {
+   "n": 6,
+   "topic": "Same-subnet check",
+   "scenario": "A printer is configured as 10.1.1.77 with mask 255.255.255.224. The technician must give a new laptop an address in the same subnet.",
+   "question": "Which address can the laptop use?",
+   "options": [
+    "10.1.1.60",
+    "10.1.1.94",
+    "10.1.1.96",
+    "10.1.1.100"
+   ],
+   "fixed_order": true
+  },
+  {
+   "n": 7,
+   "topic": "MAC learning",
+   "scenario": "A laptop is moved from port Fa0/3 to port Fa0/9 on the same switch. It immediately sends a frame.",
+   "question": "What happens to its entry in the MAC address table?",
+   "options": [
+    "It stays on Fa0/3 until the 5-minute aging timer expires",
+    "The switch blocks Fa0/9 until an administrator clears the table",
+    "It moves to Fa0/9 straight away, because the switch learns from the source MAC of the new frame",
+    "The switch keeps two entries, one for each port"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 8,
+   "topic": "Collision and broadcast domains",
+   "scenario": "An old shop office uses one 8-port hub for 8 PCs. You replace the hub with an 8-port switch, with all ports in VLAN 1.",
+   "question": "Which statement now describes the network?",
+   "options": [
+    "One collision domain and one broadcast domain",
+    "Eight collision domains and eight broadcast domains",
+    "One collision domain and eight broadcast domains",
+    "Eight collision domains and one broadcast domain"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 9,
+   "topic": "ARP and the gateway",
+   "scenario": "PC1 (10.10.10.11/24, gateway 10.10.10.1) sends a web request to the server 172.16.0.10, which is on another network behind R1.",
+   "question": "Which destination MAC address does PC1 put in the frame?",
+   "options": [
+    "The switch's MAC address",
+    "R1's MAC address on the 10.10.10.0/24 interface",
+    "ff:ff:ff:ff:ff:ff",
+    "The server's MAC address"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 10,
+   "topic": "Reading the MAC table",
+   "scenario": "show mac address-table on SW1 lists five different MAC addresses learned on port Gi0/24.",
+   "question": "What is the most likely explanation?",
+   "options": [
+    "The port is faulty and is making up addresses",
+    "Port security is turned on for Gi0/24",
+    "One PC has five network cards",
+    "Gi0/24 connects to another switch (or an access point), with several devices behind it"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 11,
+   "topic": "Default VLAN",
+   "scenario": "A technician plugs a new PC into port Fa0/15 of a switch. Nobody has ever configured that port.",
+   "question": "Which VLAN is the PC in?",
+   "options": [
+    "No VLAN until one is assigned, so it cannot talk to anyone",
+    "VLAN 0",
+    "The native VLAN of the trunk",
+    "VLAN 1"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 12,
+   "topic": "Trunk allowed list",
+   "scenario": "SW1's trunk to SW2 carries VLANs 10 and 20. To add VLAN 30, a junior engineer types: switchport trunk allowed vlan 30. Soon, staff and students on SW2 call to say they are offline.",
+   "question": "What went wrong?",
+   "options": [
+    "VLAN 30 does not exist yet",
+    "The command replaced the allowed list, so only VLAN 30 crosses the trunk now. The engineer should have used switchport trunk allowed vlan add 30",
+    "The trunk changed to an access port",
+    "The native VLAN changed to 30"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 13,
+   "topic": "Native VLAN mismatch",
+   "scenario": "On the trunk between SW1 and SW2, SW1 has native VLAN 99 and SW2 is still on native VLAN 1.",
+   "question": "What is the result?",
+   "options": [
+    "The trunk refuses to come up",
+    "Nothing, because the native VLAN only matters for management traffic",
+    "Untagged frames leave SW1 from VLAN 99 and arrive on SW2 in VLAN 1, so the two VLANs leak into each other (and CDP logs a native VLAN mismatch)",
+    "All tagged VLANs stop working"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 14,
+   "topic": "VLANs and ARP",
+   "scenario": "In the finance office, a PC is in VLAN 10 and the finance printer was put in VLAN 20 by mistake. Both have addresses in 10.10.10.0/24. Printing fails.",
+   "question": "Why does the PC fail to reach the printer?",
+   "options": [
+    "The printer needs a default gateway",
+    "The PC's ARP broadcast stays inside VLAN 10, so it never reaches the printer in VLAN 20",
+    "Printers cannot be put in VLANs",
+    "The PC's mask is wrong"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 15,
+   "topic": "Console security",
+   "scenario": "You configure: line console 0, then password Cisc0Lab. You log out and back in on the console, but the switch never asks for a password.",
+   "question": "What is missing?",
+   "options": [
+    "enable secret",
+    "transport input ssh",
+    "service password-encryption",
+    "The login command under line console 0"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 16,
+   "topic": "Privileged passwords",
+   "scenario": "A switch has both enable password Accra1 and enable secret Kumasi2 configured.",
+   "question": "Which password does the switch ask for when you type enable?",
+   "options": [
+    "Accra1",
+    "Neither, because the two commands cancel each other",
+    "Either one works",
+    "Kumasi2"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 17,
+   "topic": "Subnet count",
+   "scenario": "A company owns 172.20.0.0/16. It needs at least 50 subnets of the same size, each with as many hosts as possible.",
+   "question": "Which prefix should it use?",
+   "options": [
+    "/21",
+    "/22",
+    "/23",
+    "/26"
+   ],
+   "fixed_order": true
+  },
+  {
+   "n": 18,
+   "topic": "Reading ping errors",
+   "scenario": "From PC1, ping 192.168.77.5 returns: 'From 10.10.10.1 icmp_seq=1 Destination Net Unreachable'. 10.10.10.1 is PC1's gateway, R1.",
+   "question": "What does this tell you?",
+   "options": [
+    "PC1's cable is unplugged",
+    "R1 received the packet but has no route to 192.168.77.0",
+    "DNS failed",
+    "192.168.77.5 is switched off"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 19,
+   "topic": "Interface errors",
+   "scenario": "A link between a switch and a server works, but it is very slow. show interfaces on the switch side shows a rising count of late collisions. The server's NIC is hard-set to 100 Mbps full duplex.",
+   "question": "What is the most likely cause?",
+   "options": [
+    "Duplex mismatch: the switch port has fallen back to half duplex",
+    "The MAC table is full",
+    "The VLAN is wrong",
+    "The cable is longer than 10 metres"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 20,
+   "topic": "Traceroute",
+   "scenario": "traceroute from PC1 to 172.16.0.10 shows hop 1 (10.10.10.1) replying, then only * * * lines.",
+   "question": "What is the most reasonable conclusion?",
+   "options": [
+    "PC1 reaches its gateway; the problem is beyond R1 (R1's next hop, or the return path from further on)",
+    "PC1 has no IP address",
+    "The destination is fine; traceroute always shows stars",
+    "The switch between PC1 and R1 is faulty"
+   ],
+   "fixed_order": false
+  }
+ ]
+}

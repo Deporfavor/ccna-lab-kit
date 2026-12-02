@@ -1,0 +1,269 @@
+{
+ "exam": "ccna-lab10",
+ "version": "2026-12",
+ "title": "CCNA Mock exam 2 · Section A (covers Labs 6-9)",
+ "minutes": 45,
+ "marks_each": 1,
+ "questions": [
+  {
+   "n": 1,
+   "topic": "Router-on-a-stick",
+   "scenario": "On R1 an engineer creates interface Gi0/0.20 and types ip address 10.20.20.1 255.255.255.0 straight away.",
+   "question": "What is missing so that the subinterface can serve VLAN 20?",
+   "options": [
+    "encapsulation dot1Q 20 (IOS needs it before the subinterface will take an IP address)",
+    "no shutdown on Gi0/0.20",
+    "switchport mode trunk on Gi0/0.20",
+    "ip routing"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 2,
+   "topic": "Router-on-a-stick",
+   "scenario": "Inter-VLAN routing uses R1 Gi0/0 with subinterfaces .10 and .20. SW1's port to R1 is configured as switchport mode access, switchport access vlan 10.",
+   "question": "What will users see?",
+   "options": [
+    "Both VLANs reach R1 normally",
+    "Neither VLAN reaches R1",
+    "VLAN 10 hosts reach their gateway; VLAN 20 hosts cannot",
+    "VLAN 20 works and VLAN 10 fails"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 3,
+   "topic": "SVIs",
+   "scenario": "On a Layer 3 switch, interface vlan 20 has an IP address and no shutdown, but show ip interface brief lists it as down/down.",
+   "question": "What is the most likely reason?",
+   "options": [
+    "ip routing is disabled",
+    "An SVI only comes up after OSPF is configured",
+    "No port in VLAN 20 is up (or VLAN 20 doesn't exist on the switch)",
+    "The SVI needs encapsulation dot1Q 20"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 4,
+   "topic": "Longest prefix match",
+   "scenario": "R1's routing table has: 10.0.0.0/8 via 1.1.1.2, 10.1.0.0/16 via 2.2.2.2 and 10.1.1.0/24 via 3.3.3.3.",
+   "question": "Where does R1 send a packet for 10.1.200.9?",
+   "options": [
+    "1.1.1.2",
+    "It drops it",
+    "3.3.3.3",
+    "2.2.2.2"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 5,
+   "topic": "Administrative distance",
+   "scenario": "R1 learns 192.168.30.0/24 from OSPF. A technician also adds ip route 192.168.30.0 255.255.255.0 10.0.0.2.",
+   "question": "Which route goes into the routing table?",
+   "options": [
+    "Whichever route has the lower metric",
+    "The static route, because its administrative distance (1) is lower than OSPF's (110)",
+    "The OSPF route, because OSPF is dynamic",
+    "Both routes, sharing the load"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 6,
+   "topic": "Floating static route",
+   "scenario": "An office in Accra has a fibre ISP (default route learned with AD 1) and a 4G backup router. The engineer adds: ip route 0.0.0.0 0.0.0.0 192.168.200.1 200.",
+   "question": "What does the 200 do?",
+   "options": [
+    "It limits the backup link to 200 Mbps",
+    "It sets the route's metric to 200 so traffic is shared",
+    "It makes this a floating route that is used only if the main default route disappears",
+    "It deletes the route after 200 seconds"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 7,
+   "topic": "Return routes",
+   "scenario": "R1 has a static route to the branch LAN 10.50.0.0/24 behind R2. A PC on R1's LAN pings a branch PC: 'Request timed out'. A packet capture on R2 shows the echo requests arriving at the branch.",
+   "question": "What is the most likely cause?",
+   "options": [
+    "R1 needs a second static route",
+    "ICMP is only allowed on directly connected networks",
+    "R2 has no route back to R1's LAN, so the replies can't return",
+    "The branch PC's IP is a broadcast address"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 8,
+   "topic": "Default route",
+   "scenario": "The ISP's router is at 41.66.10.1.",
+   "question": "Which command sends all traffic for unknown networks from R1 to the ISP?",
+   "options": [
+    "ip route 41.66.10.1 0.0.0.0 0.0.0.0",
+    "ip default-gateway 41.66.10.1",
+    "ip route 0.0.0.0 255.255.255.255 41.66.10.1",
+    "ip route 0.0.0.0 0.0.0.0 41.66.10.1"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 9,
+   "topic": "OSPF adjacency",
+   "scenario": "R1 and R2 share a link in area 0, but show ip ospf neighbor is empty on both.",
+   "question": "Which difference would stop them becoming neighbours?",
+   "options": [
+    "Different interface costs",
+    "Different hello/dead timers on the link",
+    "Different router IDs",
+    "Different OSPF process IDs (router ospf 1 and router ospf 10)"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 10,
+   "topic": "OSPF network statements",
+   "scenario": "R3 has: network 10.10.0.0 0.0.255.255 area 0. Its interface with address 10.11.0.1 is not advertised.",
+   "question": "Why?",
+   "options": [
+    "10.11.0.1 is outside 10.10.0.0-10.10.255.255, so the statement doesn't match that interface",
+    "OSPF only advertises loopbacks",
+    "The wildcard should be 255.255.0.0",
+    "Area 0 can only hold one network"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 11,
+   "topic": "OSPF router ID",
+   "scenario": "On a Cisco router without a router-id command, the interfaces are Loopback0 1.1.1.1, Gi0/0 10.0.0.1 and Gi0/1 192.168.1.1.",
+   "question": "Which router ID will OSPF choose?",
+   "options": [
+    "192.168.1.1, the highest address",
+    "1.1.1.1, because a loopback is preferred over physical interfaces",
+    "10.0.0.1, the first interface",
+    "0.0.0.0 until router-id is configured"
+   ],
+   "fixed_order": true
+  },
+  {
+   "n": 12,
+   "topic": "OSPF cost",
+   "scenario": "Two paths from Takoradi to Accra: path 1 has two 100 Mbps links; path 2 has one 10 Mbps link. The reference bandwidth is the default (100 Mbps).",
+   "question": "Which path does OSPF use?",
+   "options": [
+    "Path 2, because the lower bandwidth is more stable",
+    "Both, equally",
+    "Path 2, because it has fewer hops",
+    "Path 1, total cost 2 compared with 10"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 13,
+   "topic": "Passive interface",
+   "scenario": "R1's Gi0/2 faces the staff PCs. The engineer adds passive-interface Gi0/2 under router ospf 1.",
+   "question": "What is the effect?",
+   "options": [
+    "The staff LAN is removed from OSPF",
+    "The staff LAN is still advertised, but no hellos are sent to the PCs, so no neighbour can form there",
+    "Only the PCs can learn OSPF routes",
+    "Gi0/2 is shut down"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 14,
+   "topic": "DHCP relay",
+   "scenario": "The DHCP server is 172.16.0.10. PCs in VLAN 20 (gateway R1 Gi0/0.20) keep getting 169.254.x.x addresses.",
+   "question": "Which change fixes this?",
+   "options": [
+    "ip dhcp excluded-address 172.16.0.10 on R1",
+    "ip helper-address 172.16.0.10 on R1 Gi0/0.20",
+    "Make the PCs' switch ports trunks",
+    "Put the DHCP server in VLAN 20"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 15,
+   "topic": "DHCP exclusions",
+   "scenario": "R1 is the DHCP server for 10.20.20.0/24 and is also the gateway at 10.20.20.1. Some days a laptop gets 10.20.20.1, and the whole VLAN goes offline.",
+   "question": "What prevents this?",
+   "options": [
+    "default-router 10.20.20.254",
+    "A shorter lease time",
+    "A bigger pool",
+    "ip dhcp excluded-address 10.20.20.1 10.20.20.10"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 16,
+   "topic": "DHCP options",
+   "scenario": "Laptops get an IP address and a gateway from the R1 pool. They can ping 8.8.8.8 but can't open any website by name.",
+   "question": "What is missing from the pool?",
+   "options": [
+    "default-router",
+    "lease",
+    "dns-server",
+    "network"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 17,
+   "topic": "NAT type",
+   "scenario": "40 staff in a Kumasi office must share the single public address the ISP gave them.",
+   "question": "Which NAT should R1 use?",
+   "options": [
+    "PAT (NAT overload), which tracks each session by port number",
+    "Dynamic NAT with a pool of one address",
+    "No NAT; give each PC the public address",
+    "Static NAT for each PC"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 18,
+   "topic": "NAT troubleshooting",
+   "scenario": "The NAT access list and the ip nat inside source list ... interface Gi0/1 overload command look correct, but show ip nat translations stays empty and staff have no internet.",
+   "question": "What is the most likely cause?",
+   "options": [
+    "PAT needs a pool of at least two addresses",
+    "The interfaces are missing ip nat inside (LAN side) and ip nat outside (ISP side), or they are swapped",
+    "NAT only works with OSPF",
+    "The access list needs a deny statement"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 19,
+   "topic": "Static NAT / port forwarding",
+   "scenario": "The CCTV recorder at 192.168.1.50 must be reachable from the internet on the office's public address.",
+   "question": "Which NAT is needed?",
+   "options": [
+    "Static NAT (port forwarding) to 192.168.1.50",
+    "PAT overload only",
+    "No NAT; private addresses are reachable from the internet",
+    "Dynamic NAT"
+   ],
+   "fixed_order": false
+  },
+  {
+   "n": 20,
+   "topic": "DNS vs reachability",
+   "scenario": "nslookup portal.campus.edu.gh returns 172.16.0.10, but ping portal.campus.edu.gh times out.",
+   "question": "What does this show?",
+   "options": [
+    "Name resolution works; the problem is reaching 172.16.0.10 (routing, ACL or the server itself)",
+    "The DNS server is down",
+    "The PC's DHCP lease has expired",
+    "DNS is broken"
+   ],
+   "fixed_order": false
+  }
+ ]
+}
